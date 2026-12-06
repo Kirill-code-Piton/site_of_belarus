@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Цифровая вселенная Беларуси — Интерактивный атлас</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/console.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-atmosphere="night">
+  <div class="intro-curtain" id="intro-curtain">
+    <div class="intro-sigil">BY</div>
+    <div class="intro-title">Цифровая вселенная Беларуси</div>
+    <div class="intro-sub">ATLAS SYSTEM // INITIALIZING WORLD...</div>
+    <button type="button" class="intro-skip-btn" id="intro-skip-btn">Пропустить →</button>
+  </div>
+  <canvas class="weather-canvas" id="weather-canvas" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark">BY</span>
+        <span>Вселенная Беларуси</span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="index.html#map-section" class="nav-link active">Карта</a>
+        <a href="pages/history.html" class="nav-link">История</a>
+        <a href="pages/cities.html" class="nav-link">Города</a>
+        <a href="pages/landmarks.html" class="nav-link">Места</a>
+        <a href="pages/nature.html" class="nav-link">Природа</a>
+        <a href="pages/culture.html" class="nav-link">Культура</a>
+        <a href="pages/gallery.html" class="nav-link">Галерея</a>
+        <div class="nav-dropdown" id="atlas-dropdown">
+          <button type="button" class="nav-link nav-dropdown-btn" id="atlas-dropdown-btn">Атлас ▾</button>
+          <div class="nav-dropdown-menu">
+            <a href="pages/facts.html" class="dropdown-item"><span>Интересные факты</span><span class="dropdown-badge">База</span></a>
+            <a href="pages/puzzles.html" class="dropdown-item"><span>Головоломки</span><span class="dropdown-badge">Квесты</span></a>
+            <a href="pages/inventory.html" class="dropdown-item"><span>Инвентарь</span><span class="dropdown-badge">Синтез</span></a>
+            <a href="pages/access.html" class="dropdown-item"><span>Уровни доступа</span><span class="dropdown-badge">ACCESS</span></a>
+            <a href="pages/story.html" class="dropdown-item"><span>«ПРОЕКТ: БЕЛАРУСЬ»</span><span class="dropdown-badge">Сюжет</span></a>
+            <a href="pages/achievements.html" class="dropdown-item"><span>Достижения</span><span class="dropdown-badge">Награды</span></a>
+            <a href="pages/journal.html" class="dropdown-item"><span>Дневник</span><span class="dropdown-badge">Хроника</span></a>
+            <a href="#" class="dropdown-item" id="random-discovery-btn"><span>Случайное открытие</span><span class="dropdown-badge">🎲</span></a>
+          </div>
+        </div>
+      </nav>
+      <div class="header-hud">
+        <div class="hud-pill" title="Уровень доступа и общий прогресс">
+          <span class="hud-dot"></span>
+          <span id="hud-access-label">LVL 0 · VISITOR</span>
+          <span class="hud-pill-label">· <strong id="hud-progress-percent">3%</strong></span>
+        </div>
+        <button type="button" class="icon-btn" id="sound-toggle-btn" title="Переключить звук">🔇</button>
+        <button type="button" class="icon-btn" id="focus-toggle-btn" title="Режим исследования">◎</button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+  <button type="button" class="focus-exit-btn" id="focus-exit-btn"><span>✕</span> Вернуть панель</button>
+  <main>
+    <section class="hero-section">
+      <div class="hero-backdrop">
+        <img src="images/hero/belarus-hero.jpg" alt="Атмосферный пейзаж Беларуси" data-fallback="true">
+        <div class="hero-overlay"></div>
+        <div class="hero-grid-lines"></div>
+      </div>
+      <div class="container hero-layout">
+        <div data-reveal>
+          <div class="section-eyebrow">ЦИФРОВОЙ АТЛАС И ИГРОВАЯ ВСЕЛЕННАЯ</div>
+          <h1 class="display-title hero-title">Открой живую<br>вселенную <span>Беларуси</span></h1>
+          <p class="hero-lead">Исследуй древние города, нетронутые леса Полесья, замки и многовековую историю. Собирай редкие артефакты, решай загадки и восстанавливай зашифрованный архив, скрытый внутри цифрового мира.</p>
+          <div class="hero-actions">
+            <a href="#map-section" class="btn btn-primary magnetic-btn">Открыть карту вселенной</a>
+            <a href="#portals" class="btn btn-secondary magnetic-btn">Все разделы</a>
+          </div>
+          <div class="hero-coordinates">
+            <div>КООРДИНАТЫ ЦЕНТРА: <strong>53.9006° N, 27.5590° E</strong></div>
+            <div>РЕГИОНЫ: <strong>6 ОБЛАСТЕЙ + МИНСК</strong></div>
+            <div>АРХИВ: <strong>АКТИВЕН</strong></div>
+          </div>
+        </div>
+        <aside class="hero-status-card tilt-card" data-reveal="scale" data-delay="120" aria-label="Статус исследователя">
+          <div class="status-card-header"><span>// ПРОФИЛЬ ИССЛЕДОВАТЕЛЯ</span><span>ONLINE</span></div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem;"><span>Общий прогресс вселенной</span><strong id="home-progress-text">3%</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="home-progress-fill"></div></div>
+          </div>
+          <div class="status-metric-grid">
+            <div class="status-metric"><div class="status-metric-label">Уровень доступа</div><div class="status-metric-value" id="stat-level">VISITOR</div></div>
+            <div class="status-metric"><div class="status-metric-label">Области</div><div class="status-metric-value" id="stat-regions">0 / 6</div></div>
+            <div class="status-metric"><div class="status-metric-label">Инвентарь</div><div class="status-metric-value" id="stat-items">1</div></div>
+            <div class="status-metric"><div class="status-metric-label">Головоломки</div><div class="status-metric-value" id="stat-puzzles">0</div></div>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-light-muted);">Весь образовательный контент доступен свободно. Головоломки, артефакты и сюжетные архивы открываются по желанию во время путешествия.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="map-section" id="map-section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="section-eyebrow">ГЕОГРАФИЯ ЦИФРОВОГО АТЛАСА</div>
+            <h2 class="display-title section-title">Интерактивная карта Беларуси</h2>
+          </div>
+          <p class="section-subtitle" style="color:var(--text-light-muted);">Наведи курсор на область, чтобы увидеть сводку, или нажми для подробного изучения и перехода на страницу региона.</p>
+        </div>
+        <div class="map-toolbar" data-reveal>
+          <div style="font-family:var(--font-mono); font-size:0.8rem; color:var(--text-light-muted);">МАРШРУТЫ ПУТЕШЕСТВИЯ:</div>
+          <div class="route-pills">
+            <button type="button" class="route-pill active" data-route="all">Свободный обзор</button>
+            <button type="button" class="route-pill" data-route="castles">🏰 Путь замков</button>
+            <button type="button" class="route-pill" data-route="ancient">📜 Древние княжества</button>
+            <button type="button" class="route-pill" data-route="rivers">🌊 От Двины до Припяти</button>
+          </div>
+        </div>
+        <div class="map-workspace">
+          <div class="map-stage" id="map-stage" data-reveal>
+            <div class="map-tooltip" id="map-tooltip">
+              <div class="map-tooltip-title" id="map-tooltip-title">Область</div>
+              <div class="map-tooltip-meta" id="map-tooltip-meta">Центр</div>
+            </div>
+            <svg class="belarus-svg" id="belarus-map-svg" viewBox="0 0 800 660" role="img" aria-label="Интерактивная карта областей Беларуси">
+              <path class="map-region" data-region="vitebsk" d="M256,212 L285,155 L328,97 L407,55 L495,78 L560,92 L602,109 L609,190 L623,235 L555,250 L494,258 L415,245 L350,235 L314,235 Z" />
+              <path class="map-region" data-region="grodno" d="M76,316 L100,260 L165,240 L256,212 L314,235 L292,310 L270,385 L210,415 L155,445 L98,454 L78,390 Z" />
+              <path class="map-region" data-region="brest" d="M98,454 L155,445 L210,415 L270,385 L325,425 L357,465 L371,535 L342,575 L250,572 L175,582 L119,580 L72,535 L53,500 Z" />
+              <path class="map-region" data-region="minsk" d="M314,235 L350,235 L415,245 L494,258 L480,335 L465,408 L410,442 L357,465 L325,425 L270,385 L292,310 Z" />
+              <path class="map-region" data-region="mogilev" d="M494,258 L555,250 L623,235 L685,295 L744,373 L695,396 L645,420 L565,412 L465,408 L480,335 Z" />
+              <path class="map-region" data-region="gomel" d="M357,465 L410,442 L465,408 L565,412 L645,420 L666,477 L640,545 L587,620 L535,595 L486,592 L420,570 L371,535 Z" />
+              <text class="map-label" x="455" y="165">Витебская</text>
+              <text class="map-label" x="190" y="340">Гродненская</text>
+              <text class="map-label" x="205" y="510">Брестская</text>
+              <text class="map-label" x="390" y="375">Минская</text>
+              <text class="map-label" x="595" y="340">Могилёвская</text>
+              <text class="map-label" x="520" y="505">Гомельская</text>
+              <g class="map-city-marker" data-region="minsk-city" transform="translate(368, 316)">
+                <circle class="map-city-pulse" cx="0" cy="0" r="10"></circle>
+                <circle class="map-city-dot" cx="0" cy="0" r="6"></circle>
+                <text class="map-label-city" x="12" y="4">МИНСК</text>
+              </g>
+            </svg>
+          </div>
+          <aside class="map-info-panel" data-reveal="scale" data-delay="100">
+            <div>
+              <div class="region-badge-row"><span id="panel-region-badge">53.9006° N, 27.5590° E</span><span id="panel-region-status">НЕ ИЗУЧЕНО</span></div>
+              <h3 class="region-panel-title" id="panel-region-title">Минская область</h3>
+              <p class="region-panel-desc" id="panel-region-desc"></p>
+              <ul class="region-quick-list" id="panel-region-list"></ul>
+            </div>
+            <a href="regions/minsk.html" class="btn btn-primary magnetic-btn" id="panel-region-link">Открыть страницу региона →</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-linen" id="portals">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div><div class="section-eyebrow">ЛОКАЦИИ ЦИФРОВОГО МИРА</div><h2 class="display-title section-title">Выбери направление пути</h2></div>
+          <p class="section-subtitle">Каждый раздел — это отдельная зона вселенной со своей атмосферой, достоверными фактами и скрытыми находками.</p>
+        </div>
+        <div class="portals-grid">
+          <a href="pages/landmarks.html" class="portal-card tilt-card" data-reveal data-delay="0"><div><span class="portal-tag">Наследие</span><h3>Достопримечательности</h3><p>Мирский и Несвижский замки, Брестская крепость, Беловежская пуща и Софийский собор.</p></div><div class="portal-footer"><span>Открыть раздел</span><span>→</span></div></a>
+          <a href="pages/history.html" class="portal-card tilt-card" data-reveal data-delay="80"><div><span class="portal-tag">Хроника</span><h3>История Беларуси</h3><p>От Полоцкого княжества и ВКЛ до современной эпохи — в виде живой временной шкалы.</p></div><div class="portal-footer"><span>Изучить эпохи</span><span>→</span></div></a>
+          <a href="pages/cities.html" class="portal-card tilt-card" data-reveal data-delay="160"><div><span class="portal-tag">Города</span><h3>Каталог городов</h3><p>Минск, Гродно, Полоцк, Несвиж, Мир, Брест, Витебск, Гомель и Могилёв.</p></div><div class="portal-footer"><span>Перейти в каталог</span><span>→</span></div></a>
+          <a href="pages/culture.html" class="portal-card tilt-card" data-reveal data-delay="80"><div><span class="portal-tag">Заповедный край</span><h3>Культура и факты</h3><p>Белорусский язык, традиции, кухня, фольклор, а также энциклопедия фактов.</p></div><div class="portal-footer"><span>Открыть традиции</span><span>→</span></div></a>
+          <a href="pages/puzzles.html" class="portal-card tilt-card" data-reveal data-delay="160"><div><span class="portal-tag">Интеллект</span><h3>Головоломки и инвентарь</h3><p>Исторические загадки, шифры, географические квесты и объединение найденных артефактов.</p></div><div class="portal-footer"><span>Открыть испытания</span><span>→</span></div></a>
+          <a href="pages/story.html" class="portal-card portal-card-secret tilt-card" data-reveal data-delay="240"><div><span class="portal-tag">Вымышленный сюжет</span><h3>«ПРОЕКТ: БЕЛАРУСЬ»</h3><p>Расшифровывай фрагменты секретного архива, повышай уровень доступа и раскрой тайну системы.</p></div><div class="portal-footer"><span>Проверить архив</span><span>→</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-dark" id="universe-controls">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div><div class="section-eyebrow">НАСТРОЙКИ СРЕДЫ</div><h2 class="display-title section-title">Управление вселенной</h2></div>
+          <p class="section-subtitle">Настрой время суток, погодный эффект и сохранение своего прогресса.</p>
+        </div>
+        <div class="controls-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+          <div class="control-panel" data-reveal data-delay="0">
+            <h3>Время суток</h3>
+            <p>Автоматически подстраивается под ваши часы или задаётся вручную. <strong id="live-env-status" style="color:var(--accent-amber);"></strong></p>
+            <div class="atmosphere-switcher">
+              <button type="button" class="atmos-btn" data-atmos="auto" style="grid-column: span 2;">🕰️ Авто (по часам)</button>
+              <button type="button" class="atmos-btn" data-atmos="morning">🌅 Утро</button>
+              <button type="button" class="atmos-btn" data-atmos="day">☀️ День</button>
+              <button type="button" class="atmos-btn" data-atmos="evening">🌇 Вечер</button>
+              <button type="button" class="atmos-btn" data-atmos="night">🌌 Ночь</button>
+            </div>
+          </div>
+          <div class="control-panel" data-reveal data-delay="80">
+            <h3>Времена года</h3>
+            <p>Меняет цветовую подсветку фона и сезонную атмосферу всех разделов.</p>
+            <div class="season-switcher">
+              <button type="button" class="season-btn" data-season="auto">🗓️ Авто</button>
+              <button type="button" class="season-btn" data-season="spring">🌸 Весна</button>
+              <button type="button" class="season-btn" data-season="summer">☀️ Лето</button>
+              <button type="button" class="season-btn" data-season="autumn">🍂 Осень</button>
+              <button type="button" class="season-btn" data-season="winter">❄️ Зима</button>
+            </div>
+          </div>
+          <div class="control-panel" data-reveal data-delay="160">
+            <h3>Погода вселенной</h3>
+            <p>Лёгкие атмосферные частицы поверх экрана. В режиме «Авто» зависят от времени года.</p>
+            <div class="weather-switcher">
+              <button type="button" class="weather-btn" data-weather="auto">✨ Авто</button>
+              <button type="button" class="weather-btn" data-weather="fireflies">✨ Огни</button>
+              <button type="button" class="weather-btn" data-weather="mist">🌫️ Туман</button>
+              <button type="button" class="weather-btn" data-weather="rain">🌧️ Дождь</button>
+              <button type="button" class="weather-btn" data-weather="leaves">🍂 Листья</button>
+              <button type="button" class="weather-btn" data-weather="snow">❄️ Снег</button>
+              <button type="button" class="weather-btn" data-weather="off">Откл.</button>
+            </div>
+          </div>
+          <div class="control-panel" data-reveal data-delay="240">
+            <h3>Сохранение прогресса</h3>
+            <p>Прогресс хранится локально и не исчезает после закрытия вкладки. При желании его можно обнулить.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;"><button type="button" class="btn btn-secondary" id="open-all-settings-btn" style="padding:10px 16px;">⚙ Все настройки</button><button type="button" class="btn-danger-outline" id="reset-save-btn">Сбросить прогресс</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Цифровая вселенная Беларуси · Интерактивный атлас</div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button type="button" class="secret-sigil-btn" id="secret-sigil-btn" title="Необычный знак">❖</button>
+        <button type="button" class="root-trigger-hint" id="root-trigger-hint" title="Нажмите или используйте ` / Ctrl+Shift+K">SYS::ROOT_NODE [ONLINE]</button>
+      </div>
+    </div>
+  </footer>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-box">
+      <h3 id="reset-modal-title">Сбросить сохранение?</h3>
+      <p>Все открытые регионы, предметы инвентаря, решённые головоломки, достижения и записи дневника будут удалены без возможности восстановления.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="reset-cancel-btn">Отмена</button>
+        <button type="button" class="btn-danger-outline" id="reset-confirm-btn">Да, сбросить всё</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/state.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/data/inventory-data.js"></script>
+  <script src="js/data/access-data.js"></script>
+  <script src="js/data/achievements-data.js"></script>
+  <script src="js/data/regions-data.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/inventory.js"></script>
+  <script src="js/access.js"></script>
+  <script src="js/exploration.js"></script>
+  <script src="js/console.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

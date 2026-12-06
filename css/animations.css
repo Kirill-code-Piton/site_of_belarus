@@ -1,0 +1,472 @@
+/* ==========================================================================
+   BELARUS UNIVERSE — Система анимаций, параллакса и эффектов курсора
+   ========================================================================== */
+
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: radial-gradient(circle at center, #13221f 0%, #080d0c 75%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+  transition: opacity 0.75s var(--ease-out), visibility 0.75s var(--ease-out);
+}
+
+.intro-curtain.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-sigil {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-amber);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--accent-amber);
+  box-shadow: 0 0 32px var(--accent-amber-glow);
+  animation: introPulse 2s ease-in-out infinite;
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: introFadeUp 0.8s var(--ease-out) 0.15s forwards;
+}
+
+.intro-sub {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-cyber);
+  opacity: 0;
+  animation: introFadeUp 0.8s var(--ease-out) 0.35s forwards;
+}
+
+.intro-skip-btn {
+  margin-top: 12px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-light-muted);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.intro-skip-btn:hover {
+  border-color: var(--accent-amber);
+  color: var(--text-light);
+}
+
+@keyframes introPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 24px var(--accent-amber-glow); }
+  50% { transform: scale(1.06); box-shadow: 0 0 42px rgba(217, 155, 67, 0.5); }
+}
+
+@keyframes introFadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.weather-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero-backdrop img {
+  will-change: transform;
+  animation: heroCameraDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes heroCameraDrift {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.07) translate3d(-1.2%, -1%, 0); }
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="scale"] {
+  transform: scale(0.95) translate3d(0, 18px, 0);
+}
+
+[data-reveal="fade"] {
+  transform: none;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.tilt-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out), border-color 0.28s var(--ease-out);
+}
+
+.tilt-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(217, 155, 67, 0.14), transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.tilt-card:hover::before { opacity: 1; }
+
+.magnetic-btn {
+  will-change: transform;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background 0.25s var(--ease-out);
+}
+
+.hud-dot { animation: hudBeacon 2.4s ease-in-out infinite; }
+
+@keyframes hudBeacon {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.25); }
+}
+
+.weather-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.weather-btn {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.85rem;
+  transition: all var(--transition-fast);
+}
+
+.weather-btn.active,
+.weather-btn:hover {
+  border-color: var(--accent-cyber);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent-cyber);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-curtain, .weather-canvas { display: none !important; }
+  .hero-backdrop img { animation: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+
+/* ==========================================================================
+   Плавные переходы между страницами, окнами и разделами
+   ========================================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+body {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.36s var(--ease-out), transform 0.36s var(--ease-out);
+}
+
+body.page-ready {
+  opacity: 1;
+  transform: none;
+}
+
+body.page-leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+/* Плавные модальные окна и оверлеи */
+.modal-backdrop,
+.lightbox-overlay,
+.levelup-overlay,
+.root-console-overlay {
+  display: grid !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-out), visibility 0.3s var(--ease-out);
+}
+
+.lightbox-overlay {
+  display: flex !important;
+}
+
+.modal-backdrop.open,
+.lightbox-overlay.open,
+.levelup-overlay.open,
+.root-console-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-box,
+.levelup-card,
+.root-terminal,
+.lightbox-frame {
+  transform: scale(0.96) translateY(10px);
+  transition: transform 0.32s var(--ease-out);
+}
+
+.modal-backdrop.open .modal-box,
+.levelup-overlay.open .levelup-card,
+.root-console-overlay.open .root-terminal,
+.lightbox-overlay.open .lightbox-frame {
+  transform: scale(1) translateY(0);
+}
+
+/* Плавное раскрытие вкладок истории и фактов */
+.timeline-item.open .timeline-details,
+.fact-card.is-open .fact-body {
+  animation: smoothRevealBlock 0.32s var(--ease-out);
+}
+
+@keyframes smoothRevealBlock {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Плавное появление карточек при фильтрации и смене разделов */
+.cards-grid > *,
+.inv-grid > *,
+.puzzles-grid > *,
+.ach-grid > *,
+.story-chapters-list > * {
+  animation: cardFadeIn 0.38s var(--ease-out) both;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Плавное обновление информационной панели карты */
+.map-info-panel.is-updating {
+  opacity: 0.55;
+  transform: translateY(4px);
+}
+
+.map-info-panel {
+  transition: opacity 0.24s var(--ease-out), transform 0.24s var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .modal-backdrop,
+  .lightbox-overlay,
+  .levelup-overlay,
+  .root-console-overlay,
+  .modal-box,
+  .levelup-card,
+  .root-terminal,
+  .lightbox-frame {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .modal-backdrop:not(.open),
+  .lightbox-overlay:not(.open),
+  .levelup-overlay:not(.open),
+  .root-console-overlay:not(.open) {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   Реакция на курсор мыши: световой шлейф, 3D-наклон и параллакс
+   ========================================================================== */
+
+.cursor-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 155, 67, 0.55);
+  background: radial-gradient(circle, rgba(217, 155, 67, 0.14), transparent 70%);
+  box-shadow: 0 0 18px rgba(217, 155, 67, 0.22);
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: width 0.22s var(--ease-out), height 0.22s var(--ease-out), margin 0.22s var(--ease-out), border-color 0.22s ease, opacity 0.25s ease;
+}
+
+.cursor-halo.is-visible {
+  opacity: 1;
+}
+
+.cursor-halo.is-hovering {
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  border-color: var(--accent-cyber);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 70%);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.28);
+}
+
+.cursor-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  margin-left: -210px;
+  margin-top: -210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 155, 67, 0.065), transparent 65%);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.35s ease;
+}
+
+.cursor-spotlight.is-visible {
+  opacity: 1;
+}
+
+/* Единый блик и плавный наклон для всех интерактивных карточек */
+.content-card,
+.inv-item-card,
+.ach-card,
+.region-detail-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.28s var(--ease-out), border-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+}
+
+.content-card::before,
+.inv-item-card::before,
+.ach-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(217, 155, 67, 0.16), transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.content-card:hover::before,
+.inv-item-card:hover::before,
+.ach-card:hover::before {
+  opacity: 1;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-halo,
+  .cursor-spotlight {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   Небольшой рассеянный свет, движущийся за фоном
+   ========================================================================== */
+
+.ambient-bg-light {
+  position: fixed;
+  top: 12%;
+  left: 15%;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ambient-light-primary) 0%, transparent 70%);
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  animation: ambientLightDrift 26s ease-in-out infinite alternate;
+}
+
+.ambient-bg-light.is-secondary {
+  top: auto;
+  bottom: 10%;
+  left: auto;
+  right: 12%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--ambient-light-secondary) 0%, transparent 72%);
+  animation: ambientLightDriftSecondary 32s ease-in-out infinite alternate;
+}
+
+@keyframes ambientLightDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18vw, 14vh, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(8vw, 28vh, 0) scale(0.94);
+  }
+}
+
+@keyframes ambientLightDriftSecondary {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-16vw, -12vh, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-6vw, -24vh, 0) scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-bg-light {
+    animation: none !important;
+  }
+}

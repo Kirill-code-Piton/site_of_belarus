@@ -1,0 +1,290 @@
+/* ==========================================================================
+   BELARUS UNIVERSE — Адаптация под планшеты, смартфоны и доступность
+   ========================================================================== */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 1120px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .portals-grid,
+  .controls-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hud-pill-label {
+    display: none;
+  }
+}
+
+@media (max-width: 920px) {
+  .main-nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    background: rgba(13, 21, 20, 0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 20px 24px;
+    gap: 6px;
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform var(--transition-med), opacity var(--transition-fast);
+    z-index: 95;
+  }
+
+  .main-nav.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-link {
+    padding: 12px 14px;
+    font-size: 1rem;
+  }
+
+  .nav-dropdown-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    display: none;
+    margin-top: 6px;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .nav-dropdown.open .nav-dropdown-menu {
+    display: block;
+  }
+
+  .mobile-menu-btn {
+    display: grid;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section-linen,
+  .section-dark,
+  .map-section {
+    padding: 64px 0;
+  }
+
+  /* Предотвращаем авто-зум на iOS/Android при фокусе на полях ввода */
+  .search-input,
+  .filter-select,
+  .terminal-input,
+  .puzzle-input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .btn,
+  .filter-pill,
+  .route-pill,
+  .atmos-btn,
+  .season-btn,
+  .weather-btn,
+  .setting-pill {
+    min-height: 42px;
+  }
+
+  .ambient-bg-light {
+    width: 240px;
+    height: 240px;
+    filter: blur(32px);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .brand-logo {
+    font-size: 1.05rem;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.76rem;
+  }
+
+  .header-hud {
+    gap: 6px;
+  }
+
+  .hud-pill {
+    padding: 5px 9px;
+    font-size: 0.68rem;
+  }
+
+  #focus-toggle-btn {
+    display: none;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .portals-grid,
+  .controls-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding: calc(var(--header-height) + 28px) 0 56px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.1rem, 9vw, 2.8rem);
+  }
+
+  .hero-lead {
+    font-size: 0.98rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-coordinates {
+    gap: 12px;
+    font-size: 0.74rem;
+  }
+
+  .hero-status-card,
+  .portal-card,
+  .control-panel,
+  .region-detail-card,
+  .puzzle-card,
+  .story-chapter,
+  .inv-panel {
+    padding: 20px;
+  }
+
+  /* Карта на телефоне */
+  .map-stage {
+    min-height: auto;
+    padding: 12px;
+  }
+
+  .map-info-panel {
+    padding: 20px;
+  }
+
+  .region-panel-title {
+    font-size: 1.6rem;
+  }
+
+  .route-pills {
+    width: 100%;
+  }
+
+  /* Временная шкала истории и дневника */
+  .timeline-list {
+    padding-left: 20px;
+  }
+
+  .timeline-item {
+    padding: 20px;
+  }
+
+  .timeline-item::before {
+    left: -29px;
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Модальные окна, настройки и ROOT-консоль */
+  .modal-box,
+  .settings-modal-box,
+  .levelup-card {
+    padding: 20px;
+    max-height: 90dvh;
+  }
+
+  .settings-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .root-terminal {
+    height: 82dvh;
+  }
+
+  .terminal-topbar {
+    font-size: 0.7rem;
+  }
+
+  .lightbox-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .toast-container {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    max-width: none;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand-logo span:last-child {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .map-tooltip {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
